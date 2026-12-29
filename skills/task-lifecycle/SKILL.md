@@ -17,14 +17,14 @@ You get a change to these outcomes. Choose the stages it needs and how to run th
 
 Every change to code gets Build, Review, Verify and Evidence.
 
-**Order: review, then verify.** Review the commit and fix what it finds. Then start the verifier on the fixed commit.
+**Order: review, then verify.** Review the commit and have the builder fix what it finds. Then start the verifier on the fixed commit.
 
 **Risky changes get three verifiers.** When the change touches a screen, saved data, sign-in, money or email, use three fresh agents: one sets up the app with test data, one only uses it like a real user, and one that did neither judges from the screen, the database and what was sent.
 
 ## Hard rules
 
 1. **Never merge.** Stop with the PR open and ask "Merge PR #<n>?". Never push to the default branch or force-push.
-2. **Nobody checks their own work.** One builder writes the change and gets every fix. Reviewers, verifiers and spec runners are fresh agents that never saw the builder's reasoning.
-3. **Final evidence is independent.** After the last commit, a fresh agent runs every check CI runs and every requirement of the ask on that exact commit. Its commands, output and verdict go in the PR's `## Verified`, with the commit SHA. What could not be run is "unverified", said plainly.
+2. **Nobody checks their own work.** One builder writes the change and gets every fix. Reviewers and verifiers are fresh agents that never saw the builder's reasoning.
+3. **Final evidence is independent.** After the last commit, a fresh agent runs every check CI runs and every requirement of the ask on that exact commit. A verifier can be that agent. Its commands, output and verdict go in the PR's `## Verified`, with the commit SHA. What could not be run is "unverified", said plainly.
 4. **Never skip, weaken or delete a check.** A failure this change didn't cause is reported, not fixed here.
 5. **Never use production or real people's data.**
