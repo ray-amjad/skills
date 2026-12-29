@@ -8,7 +8,7 @@ Works with Claude Code, Codex and any agent that reads `SKILL.md` files. Free an
 
 | Skill | What it does |
 |---|---|
-| [`/idea-to-spec`](./skills/idea-to-spec/SKILL.md) | Turns a rough idea into a short, evidence-backed spec: starting point, goals and non-goals, constraints, and proof. Every line is a decision you made or confirmed |
+| [`/idea-to-spec`](./skills/idea-to-spec/SKILL.md) | Turns a rough idea into a short, confirmed spec that a fresh agent can build from. It finds out what it can on its own and asks you once |
 | [`/task-lifecycle`](./skills/task-lifecycle/SKILL.md) | Ships a change as a reviewed and verified PR: one builder, an independent review, then a fresh agent that runs the change for real. Never merges: it asks you |
 
 ![How they fit: /idea-to-spec outputs the spec, /task-lifecycle builds it, reviews it, verifies it on the real app and opens a PR; a flow that ran wrong goes back to the builder. The spec's Proof section is the answer key, and the builder fixes the app, never the key](assets/skills-chain.png)
@@ -50,7 +50,7 @@ Or copy the folders you want from `skills/` into `~/.claude/skills/` (Claude Cod
 
 ## idea-to-spec
 
-You give it a rough idea. It does the homework first (reads the code, probes the facts, never asks you something it can look up), drafts a spec and has a fresh agent attack it, then interviews you one decision at a time. It plays the whole spec back before it writes anything, and publishes it as a GitHub issue or a file.
+You give it a rough idea. It reads the code and runs today's behaviour first, then looks for the cases nobody mentioned. It asks you once: up to five questions, each with its own pick. It plays the result back in plain words, and after your corrections writes a short spec with a check for every rule.
 
 ## task-lifecycle
 
