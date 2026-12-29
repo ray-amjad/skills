@@ -9,7 +9,7 @@ Works with Claude Code, Codex and any agent that reads `SKILL.md` files. Free an
 | Skill | What it does |
 |---|---|
 | [`/idea-to-spec`](./skills/idea-to-spec/SKILL.md) | Turns a rough idea into a short, evidence-backed spec: starting point, goals and non-goals, constraints, and proof. Every line is a decision you made or confirmed |
-| [`/task-lifecycle`](./skills/task-lifecycle/SKILL.md) | Ships a change as a reviewed and verified PR: one builder, independent review and fix rounds, then a verify step that drives the real app. Asks you before it merges |
+| [`/task-lifecycle`](./skills/task-lifecycle/SKILL.md) | Ships a change as a reviewed and verified PR: one builder, an independent review, then a fresh agent that runs the change for real. Never merges: it asks you |
 
 ![How they fit: /idea-to-spec outputs the spec, /task-lifecycle builds it, reviews it, verifies it on the real app and opens a PR; a flow that ran wrong goes back to the builder. The spec's Proof section is the answer key, and the builder fixes the app, never the key](assets/skills-chain.png)
 
@@ -54,18 +54,13 @@ You give it a rough idea. It does the homework first (reads the code, probes the
 
 ## task-lifecycle
 
-The default path from "build this" to a merged change. One builder writes the change on its own branch and records every judgement call in implementation notes. Independent reviewers read the diff, a fixer resolves what they confirm (up to two rounds), and a verify step drives every changed flow against the real app and a real non-production database. It stops and asks before merging, then checks the live site after deploy. It also runs on a change that already exists: "put this branch through the loop".
+The short path from "build this" to a PR you can merge. One builder writes the change. A fresh agent reviews it, the builder fixes what matters, and another fresh agent runs the result for real. It never merges: it stops with the PR open and asks you. It also works on a change that already exists: "review this PR and fix what it finds".
 
-It gets sharper without adding reviewers:
+- **Nobody checks their own work.** Reviewers and verifiers never see the builder's reasoning.
+- **Risky changes get more checking.** A change to a screen, saved data, sign-in, money or email gets three agents: one sets up the app, one uses it, and one judges the result.
+- **The proof belongs to one commit.** After the last commit, a fresh agent runs every check on it, and the PR shows the commands, the output and what could not be run.
 
-- **Cheap checks first.** The builder runs your CI's lint, type check and tests locally before the PR opens, so CI and review never pay to find a typo.
-- **REVIEW.md, from the default branch.** Your repo tells the reviewers what to check and what to skip, at the root and per folder. The rules are always read from the merged copy, never from the PR, so a change can't rewrite the rules that judge it.
-- **Each round builds on the last.** Round 2 gets a ledger of what round 1 found and how each item was settled, and reviews the fixes instead of starting over.
-- **Misses become rules.** A bug that gets past review and is caught later becomes a proposed REVIEW.md rule; the second time the pattern shows up, it opens a PR for you.
-- **Old code as the answer key.** A refactor or migration runs the base and the head on the same generated inputs and diffs them; invariant code gets property tests.
-- **Every commit is stamped.** `Verified: checks, /code-review, codex` or `Verified: none`, so you can ask git which changes were never proven.
-
-![The task-lifecycle loop: cheap checks run locally before the PR opens; review reads REVIEW.md from the default branch and each round gets the last round's ledger; verify drives the real app, with differential and property checks for code that must keep behaviour; misses become proposed REVIEW.md rules that land after merge; every commit carries a Verified line](assets/task-lifecycle-loop.png)
+It is short on purpose. It says what done looks like and leaves the how to your agent and your repo.
 
 ## License
 

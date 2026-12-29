@@ -1,6 +1,6 @@
 {
   "name": "ray-amjad-skills",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Ray Amjad's agent skills: turn an idea into a spec (idea-to-spec), then ship it as a reviewed and verified PR (task-lifecycle).",
   "author": {
     "name": "Ray Amjad",
