@@ -38,8 +38,9 @@ One message, under 200 words, no code words: what will happen, as concrete examp
 Aim for under 1,000 words:
 
 - **Why:** the cause and the evidence.
-- **What must happen:** numbered rules, one behaviour each, with the edge cases and defaults from the sweep.
-- **What must not change,** and what not to build.
+- **Goals:** what must happen, as numbered rules, one behaviour each, with the edge cases and defaults from the sweep.
+- **Non-goals:** what not to build.
+- **Constraints:** what must not change.
 - **Facts about the code** that a builder needs and could get wrong, each one read or run today, with file:line.
 - **Proof:** for every rule, a check that fails if the rule is broken, on the real path and not a mock.
 
